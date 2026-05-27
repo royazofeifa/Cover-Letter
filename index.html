@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Carta de Presentación | Roy Alexander Azofeifa Muñoz</title>
+  <!-- Google Fonts + JetBrains Mono para coherencia con el CV original -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (iconos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Fondo y estilo similar al sitio https://royazofeifa.github.io/HojaDeVida/ 
+       inspeccionando: fondo claro grisáceo, tarjeta blanca con bordes suaves, sombra elegante */
+    body {
+      background: #f4f7fb;    /* mismo tono neutro que la página de CV */
+      font-family: 'Inter', sans-serif;
+      color: #1e2f3e;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Contenedor principal: estilo de "card" similar al CV, con bordes redondeados */
+    .cover-card {
+      max-width: 1050px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* Cabecera: degradado azul profundo similar al header del CV online */
+    .cv-header {
+      background: linear-gradient(145deg, #0a2a3b 0%, #144d6e 100%);
+      padding: 1.8rem 2.2rem;
+      color: white;
+    }
+
+    .name-title h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.25rem;
+    }
+
+    .subhead {
+      font-size: 0.95rem;
+      font-weight: 500;
+      opacity: 0.9;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      margin-top: 0.4rem;
+    }
+
+    /* barra de contacto / info inspirada en el CV */
+    .info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.85rem;
+    }
+
+    .info-bar a, .info-bar span {
+      color: #f0f7fe;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.2s;
+    }
+
+    .info-bar a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    /* Cuerpo de la carta */
+    .letter-content {
+      padding: 2.2rem 2.5rem 2rem;
+    }
+
+    .greeting {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      color: #1f5e7e;
+      letter-spacing: -0.2px;
+    }
+
+    .paragraph {
+      margin-bottom: 1.2rem;
+      text-align: justify;
+    }
+
+    /* Títulos de sección similares a los del CV (borde izquierdo azul) */
+    .section-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 1.6rem 0 0.8rem 0;
+      color: #0f3b4f;
+      border-left: 4px solid #2c7da0;
+      padding-left: 0.8rem;
+      letter-spacing: -0.2px;
+    }
+
+    /* badges de habilidades / tech stack */
+    .tech-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 0.8rem 0 0.4rem;
+    }
+
+    .badge {
+      background: #ecf3f8;
+      padding: 0.3rem 1.1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1a4e6e;
+      transition: all 0.15s ease;
+    }
+
+    .badge i {
+      margin-right: 6px;
+      font-size: 0.75rem;
+      color: #2c7da0;
+    }
+
+    .signature-block {
+      margin-top: 2.2rem;
+      padding-top: 1rem;
+      border-top: 2px solid #e5eef4;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .signature-text {
+      font-weight: 500;
+    }
+
+    .signature-name {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #0f3b4f;
+      margin-top: 0.2rem;
+    }
+
+    .btn-pdf-cv {
+      background: transparent;
+      border: 1px solid #cbdde9;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #2c5a7a;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-pdf-cv:hover {
+      background: #eef3fc;
+      border-color: #2c7da0;
+      color: #0f4468;
+    }
+
+    .footer-note {
+      background: #fafdff;
+      text-align: center;
+      padding: 0.9rem;
+      font-size: 0.7rem;
+      color: #6e8eac;
+      border-top: 1px solid #e2ecf3;
+      font-weight: 400;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 1rem;
+      }
+      .cv-header {
+        padding: 1.5rem;
+      }
+      .letter-content {
+        padding: 1.5rem;
+      }
+      .name-title h1 {
+        font-size: 1.6rem;
+      }
+    }
+
+    /* destacado sutil */
+    .highlight {
+      background: linear-gradient(120deg, #e4f0f7 0%, #e4f0f7 40%, transparent 70%);
+      padding: 0 0.2rem;
+      font-weight: 500;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cover-card" id="coverLetterCard">
+  <div class="cv-header">
+    <div class="name-title">
+      <h1>Roy Alexander Azofeifa Muñoz</h1>
+      <div class="subhead">
+        <i class="fas fa-microchip"></i> Systems Engineer | IT Infrastructure | Cybersecurity | QA
+      </div>
+    </div>
+    <div class="info-bar">
+      <span><i class="fas fa-map-marker-alt"></i> Costa Rica</span>
+      <a href="tel:+50683335665"><i class="fas fa-phone-alt"></i> +506 8333 5665</a>
+      <a href="mailto:royazofeifa@gmail.com"><i class="far fa-envelope"></i> royazofeifa@gmail.com</a>
+      <!-- LinkedIn actualizado -->
+      <a href="https://www.linkedin.com/in/royalexanderazofeifamunoz" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> linkedin.com/in/royalexanderazofeifamunoz</a>
+      <!-- sitio web CV (portafolio) -->
+      <a href="https://royazofeifa.github.io/HojaDeVida/" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i> HojaDeVida</a>
+    </div>
+  </div>
+
+  <div class="letter-content">
+    <div class="greeting">
+      <i class="fas fa-user-check"></i> Estimado/a reclutador/a:
+    </div>
+    
+    <p class="paragraph">
+      Reciba un cordial saludo. Mi nombre es <strong>Roy Alexander Azofeifa Muñoz</strong> y soy 
+      <strong>Ingeniero en Sistemas</strong> con experiencia sólida en infraestructura tecnológica, soporte técnico N1/N2, 
+      administración de redes, ciberseguridad y aseguramiento de calidad de software. Me dirijo a ustedes con 
+      gran interés en formar parte de su equipo de trabajo, donde pueda aportar mis conocimientos técnicos, 
+      capacidad analítica y compromiso profesional.
+    </p>
+
+    <p class="paragraph">
+      A lo largo de mi trayectoria he trabajado en entornos corporativos y técnicos desempeñando funciones 
+      relacionadas con soporte IT, monitoreo de redes, administración de servidores, mantenimiento preventivo 
+      y correctivo, configuración de VPNs y gestión de infraestructura tecnológica. Además, cuento con experiencia 
+      en atención al cliente y soporte regional, habiendo colaborado para empresas internacionales como 
+      <strong>Amazon</strong> y aportando en equipos multidisciplinarios en Inter-Tech Costa Rica y STS Security.
+    </p>
+
+    <div class="section-title">
+      <i class="fas fa-certificate"></i> Formación técnica y competencias
+    </div>
+    <div class="tech-badges">
+      <span class="badge"><i class="fas fa-network-wired"></i> CCNA (ITN/SRWE/ENSA)</span>
+      <span class="badge"><i class="fab fa-microsoft"></i> Azure Fundamentals</span>
+      <span class="badge"><i class="fas fa-check-double"></i> Quality Assurance</span>
+      <span class="badge"><i class="fas fa-shield-hawk"></i> Ethical Hacking</span>
+      <span class="badge"><i class="fas fa-chart-simple"></i> Análisis de datos</span>
+      <span class="badge"><i class="fab fa-js"></i> JavaScript / Frontend</span>
+      <span class="badge"><i class="fas fa-robot"></i> Robótica Educativa</span>
+      <span class="badge"><i class="fas fa-database"></i> Power BI</span>
+      <span class="badge"><i class="fas fa-laptop"></i> IT Essentials</span>
+    </div>
+
+    <p class="paragraph" style="margin-top: 0.8rem;">
+      Poseo formación técnica en <strong>CCNA, Azure Fundamentals, QA, Ethical Hacking y análisis de datos</strong>, 
+      complementada con habilidades en programación JavaScript y resolución de incidencias técnicas. Asimismo, 
+      mi experiencia como <strong>instructor de robótica y tecnología</strong> me ha permitido fortalecer habilidades de 
+      comunicación, liderazgo y trabajo en equipo. Mi paso por Amazon como <i>Employee Resource Center Specialist</i> 
+      me dio una visión regional en soporte a colaboradores y gestión de cumplimiento.
+    </p>
+
+    <div class="section-title">
+      <i class="fas fa-bullseye"></i> Valor agregado
+    </div>
+    <p class="paragraph">
+      Me considero una persona <strong>responsable, adaptable y orientada a resultados</strong>, con facilidad para aprender 
+      nuevas tecnologías y enfrentar retos en ambientes dinámicos. Mi formación en curso como <strong>Profesional en 
+      Educación (Maestría en Ciencias de la Educación)</strong> y mi base en Ingeniería en Sistemas me permiten abordar 
+      problemas técnicos con visión analítica y proactiva. Estoy convencido de que mi perfil técnico y mi 
+      disposición para aportar valor pueden contribuir positivamente a los objetivos de su organización.
+    </p>
+
+    <div class="signature-block">
+      <div>
+        <div class="signature-text">Atentamente,</div>
+        <div class="signature-name">Roy Alexander Azofeifa Muñoz</div>
+        <div style="font-size: 0.75rem; color: #537a9a; margin-top: 5px;">
+          <i class="fas fa-calendar-alt"></i> Disponibilidad inmediata
+        </div>
+      </div>
+      <button class="btn-pdf-cv" id="exportPdfBtn">
+        <i class="fas fa-file-pdf"></i> Guardar como PDF / Imprimir
+      </button>
+    </div>
+    
+    <p style="font-size: 0.85rem; background: #F5FAFE; padding: 0.7rem 1rem; border-radius: 18px; margin-top: 1rem; border-left: 3px solid #2c7da0;">
+      <i class="fas fa-envelope-open-text"></i> Agradezco sinceramente el tiempo brindado para considerar mi candidatura. 
+      Quedo a disposición para ampliar cualquier información y participar en una entrevista cuando lo consideren conveniente.
+    </p>
+  </div>
+  <div class="footer-note">
+    <i class="far fa-copy"></i> Carta de presentación profesional · Roy Alexander Azofeifa Muñoz · Ingeniero en Sistemas
+  </div>
+</div>
+
+<script>
+  (function() {
+    const pdfBtn = document.getElementById('exportPdfBtn');
+    
+    function generatePrintView() {
+      const originalTitle = document.title;
+      document.title = "Cover_Letter_Roy_Azofeifa";
+      const targetElement = document.getElementById('coverLetterCard');
+      if (!targetElement) return;
+      
+      // Clon profundo para la ventana de impresión
+      const printWindow = window.open('', '_blank', 'width=1000,height=800,toolbar=yes,menubar=yes,scrollbars=yes');
+      if (!printWindow) {
+        alert("Por favor, deshabilite el bloqueador de ventanas emergentes para generar el PDF.");
+        return;
+      }
+      
+      // Estilos completos para reproducción fiel al diseño + ajustes de impresión
+      const styleContent = document.querySelector('style').innerHTML;
+      const fontsLink = '<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">';
+      const faLink = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">';
+      
+      printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <meta charset="UTF-8">
+            <title>Carta Presentacion Roy Azofeifa</title>
+            ${fontsLink}
+            ${faLink}
+            <style>
+              * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+              }
+              body {
+                background: #f4f7fb;
+                font-family: 'Inter', sans-serif;
+                padding: 2rem 1.5rem;
+                color: #1e2f3e;
+              }
+              .cover-card {
+                max-width: 1050px;
+                margin: 0 auto;
+                background: white;
+                border-radius: 24px;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+                overflow: hidden;
+              }
+              .cv-header {
+                background: linear-gradient(145deg, #0a2a3b 0%, #144d6e 100%);
+                padding: 1.6rem 2rem;
+                color: white;
+              }
+              .name-title h1 { font-size: 2rem; font-weight: 700; }
+              .subhead { font-size: 0.9rem; background: rgba(255,255,255,0.12); display: inline-block; padding: 0.2rem 1rem; border-radius: 30px; margin-top: 0.5rem;}
+              .info-bar { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 0.8rem; font-size: 0.8rem;}
+              .info-bar a, .info-bar span { color: #f0f7fe; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;}
+              .letter-content { padding: 2rem 2.2rem; }
+              .greeting { font-weight: 600; margin-bottom: 1rem; color: #1f5e7e; }
+              .paragraph { margin-bottom: 1rem; text-align: justify; }
+              .section-title { font-weight: 700; font-size: 1.05rem; margin: 1.4rem 0 0.6rem; border-left: 4px solid #2c7da0; padding-left: 0.8rem; }
+              .tech-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
+              .badge { background: #ecf3f8; padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.75rem; font-weight: 500; }
+              .signature-block { margin-top: 1.8rem; border-top: 2px solid #e2eef5; padding-top: 1rem; display: flex; justify-content: space-between; align-items: flex-end; }
+              .btn-pdf-cv { display: none; }
+              .footer-note { background: #fafdff; text-align: center; padding: 0.7rem; font-size: 0.7rem; border-top: 1px solid #e2ecf3; }
+              a { text-decoration: none; }
+            </style>
+          </head>
+          <body>
+            ${targetElement.outerHTML}
+            <script>
+              window.onload = () => {
+                const btn = document.querySelector('.btn-pdf-cv');
+                if(btn) btn.style.display = 'none';
+                // Aseguramos que los enlaces sean funcionales pero sin redirección externa durante impresión (solo estética)
+              };
+            <\/script>
+          </body>
+        </html>
+      `);
+      
+      printWindow.document.close();
+      printWindow.focus();
+      printWindow.onload = () => {
+        printWindow.print();
+      };
+      document.title = originalTitle;
+    }
+    
+    if (pdfBtn) {
+      pdfBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        generatePrintView();
+      });
+    }
+    
+    // Efecto sutil hover en badges (solo visual)
+    const badges = document.querySelectorAll('.badge');
+    badges.forEach(b => {
+      b.addEventListener('mouseenter', () => b.style.transform = 'translateY(-2px)');
+      b.addEventListener('mouseleave', () => b.style.transform = 'translateY(0px)');
+    });
+  })();
+</script>
+</body>
+</html>
